@@ -42,6 +42,8 @@
   header.top .wrap { padding-top: 18px; padding-bottom: 18px; display: flex; flex-wrap: wrap; gap: 14px 24px; justify-content: space-between; align-items: center; }
   .logo { font-family: var(--display); font-size: 26px; letter-spacing: 0.05em; color: #FFFFFF; text-decoration: none; }
   .logo:hover { color: #FFFFFF; }
+  .brand { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  .brand .sub { font-family: var(--mono); font-size: 13px; }
   header.top nav { display: flex; flex-wrap: wrap; gap: 8px 22px; font-family: var(--mono); font-size: 15px; }
   header.top nav a { color: #FFFFFF; text-decoration: none; }
   header.top nav a:hover { text-decoration: underline; color: #FFFFFF; }
@@ -109,7 +111,7 @@
 <body>
 <header class="top">
   <div class="wrap">
-    <a class="logo" href="/">BLACK ESTATE SALES</a>
+    <div class="brand"><a class="logo" href="/">BLACK ESTATE SALES</a><span class="sub">a Safekeeping project</span></div>
     <nav aria-label="Main">
       <a href="#past">Past sales</a>
       <a href="#turns">What turns up</a>
