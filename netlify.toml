@@ -1,0 +1,19 @@
+[build]
+  publish = "."
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+[[redirects]]
+  from = "https://blackestatesale.com/*"
+  to = "https://blackestatesales.com/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.blackestatesales.com/*"
+  to = "https://blackestatesales.com/:splat"
+  status = 301
+  force = true
