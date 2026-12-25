@@ -116,7 +116,7 @@
       <a href="#past">Past sales</a>
       <a href="#turns">What turns up</a>
       <a href="#shop">How to shop one</a>
-      <a href="#alerts">City alerts</a>
+      <a href="#alerts">The Rundown</a>
     </nav>
   </div>
 </header>
@@ -126,7 +126,7 @@
     <div class="text">
       <h1 class="display">Where Black family history goes up for sale</h1>
       <p>Black estate sales hold books, records, art and family papers you won't find anywhere else. Here's what they are, what turns up, and how to get there first.</p>
-      <a class="btn dark" href="#alerts">Get alerts for your city</a>
+      <a class="btn dark" href="#alerts">Get the weekend list</a>
     </div>
     <figure>
       <img src="/assets/black-panther-1977-detroit.jpg" alt="A July 23, 1977 issue of The Black Panther newspaper among costume jewelry at a Detroit estate sale" width="1200" height="900" fetchpriority="high">
@@ -166,17 +166,17 @@
   <section id="alerts" class="wrap alerts">
     <div class="box">
       <div class="text">
-        <div class="kicker">FREE · CITY ALERTS</div>
-        <h2 class="display">Hear about sales in your city</h2>
-        <p>Tell us where you are and we'll email you when a Black estate sale is coming up near you.</p>
+        <div class="kicker">THE RUNDOWN · EVERY THURSDAY</div>
+        <h2 class="display">Never miss a sale near you</h2>
+        <p>The Rundown lists the weekend's Black estate sales every Thursday, before they open. Tell us your city so we know where to look next.</p>
       </div>
       <form id="alertForm" novalidate>
         <label>Email<input type="email" name="email" autocomplete="email" required maxlength="254"></label>
         <label>Your city<input type="text" name="city" autocomplete="address-level2" placeholder="e.g. Atlanta, GA" required maxlength="80"></label>
         <label class="hp" aria-hidden="true">Leave this empty<input type="text" name="company" tabindex="-1" autocomplete="off"></label>
-        <button class="btn blue" type="submit">Send me city alerts</button>
+        <button class="btn blue" type="submit">Get The Rundown</button>
         <div class="msg" id="alertMsg" role="status" aria-live="polite"></div>
-        <div class="fine">Alerts may include sales shared by partner estate sale companies, always labeled. Unsubscribe anytime.</div>
+        <div class="fine">You'll finish subscribing on Substack next. We may also email you about sales in your city, including labeled sales from partner estate sale companies. Unsubscribe anytime.</div>
       </form>
     </div>
   </section>
@@ -233,8 +233,9 @@
       });
       if (res.ok || res.status === 409) {
         msg.style.color = "#1F3FBF";
-        msg.textContent = `You're on the list for ${city}.`;
+        msg.textContent = `Got it, ${city}. Taking you to The Rundown…`;
         form.reset();
+        setTimeout(() => { window.location.href = "https://safekeepingirl.substack.com/subscribe?email=" + encodeURIComponent(email); }, 700);
       } else { throw new Error(res.status); }
     } catch {
       msg.style.color = "#B3261E";
