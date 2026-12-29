@@ -26,9 +26,14 @@ CITIES = [
          photos=[("charm-school-programs-chicago.jpg", "Programs from the Cari Scott School of Modeling and Charm graduation shows, 1959 to 1966", "charm school programs, 1959 to 1966"),
                  ("history-library-chicago.jpg", "A sideboard of Black history books, an Obama for Illinois sign and satin jackets on a staircase", "a Black history library, with a campaign sign")]),
     dict(slug="new-york", name="New York", value="New York, NY",
-         intro="From Harlem brownstones to houses in southeast Queens and Newark, New York area homes hold art, books and music. Here's how to find the estate sales where they turn up.",
-         areas=["Harlem", "Bedford-Stuyvesant", "St. Albans", "Mount Vernon", "Newark", "East Orange"],
+         intro="From Harlem brownstones to houses in southeast Queens, New York homes hold art, books and music. Here's how to find the estate sales where they turn up.",
+         areas=["Harlem", "Bedford-Stuyvesant", "Crown Heights", "St. Albans", "Jamaica", "Mount Vernon"],
          look="Playbills and concert programs, jazz records, signed books, prints by Black artists, and church and lodge papers.",
+         photos=[]),
+    dict(slug="newark", name="Newark", value="Newark, NJ",
+         intro="Newark has deep roots in jazz, Black poetry and Negro Leagues baseball. Here's how to find the estate sales where that history turns up.",
+         areas=["South Ward", "Weequahic", "Vailsburg", "East Orange", "Orange", "Irvington"],
+         look="Jazz and gospel records, including Newark's Savoy label, Newark Eagles baseball items, poetry and Black arts books, and church programs.",
          photos=[]),
     dict(slug="detroit", name="Detroit", value="Detroit, MI",
          intro="Detroit homes can hold Motown, union and Black press history in one living room. Here's how to find the estate sales where it turns up.",
@@ -98,6 +103,11 @@ def page(slug, title, desc, image, main):
 """
 
 
+def place(c, photo):
+    """A photo's caption uses the page's city unless the photo names its own."""
+    return photo[3] if len(photo) > 3 else c["name"]
+
+
 def city_page(c):
     n = escape(c["name"])
     help_url = "/family-help?city=" + quote(c["value"])
@@ -107,12 +117,12 @@ def city_page(c):
         hero_fig = f"""
     <figure>
       <img src="/assets/{first[0]}" alt="{escape(first[1])}" fetchpriority="high">
-      <figcaption><b>{n}</b> · {escape(first[2])}</figcaption>
+      <figcaption><b>{escape(place(c, first))}</b> · {escape(first[2])}</figcaption>
     </figure>"""
     if len(c["photos"]) > 1:
         rest = '\n    <div class="grid">' + "".join(
-            f'<figure><img loading="lazy" src="/assets/{f}" alt="{escape(a)}"><figcaption><b>{n}</b> · {escape(t)}</figcaption></figure>'
-            for f, a, t in c["photos"][1:]) + "</div>"
+            f'<figure><img loading="lazy" src="/assets/{p[0]}" alt="{escape(p[1])}"><figcaption><b>{escape(place(c, p))}</b> · {escape(p[2])}</figcaption></figure>'
+            for p in c["photos"][1:]) + "</div>"
     others = "\n".join(f'      <li><a href="/{o["slug"]}">{escape(o["name"])}</a></li>' for o in CITIES if o is not c)
     main = f"""  <section class="wrap hero">
     <div class="text">
