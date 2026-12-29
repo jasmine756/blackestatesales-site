@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Help With a Family Estate | Black Estate Sales</title>
+<meta name="description" content="Clearing a family home? Tell us what&#x27;s in it and we&#x27;ll look for an estate sale company, buyer or donation guidance that respects the history.">
+<link rel="canonical" href="https://blackestatesales.com/family-help">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Black Estate Sales">
+<meta property="og:title" content="Help With a Family Estate | Black Estate Sales">
+<meta property="og:description" content="Clearing a family home? Tell us what&#x27;s in it and we&#x27;ll look for an estate sale company, buyer or donation guidance that respects the history.">
+<meta property="og:url" content="https://blackestatesales.com/family-help">
+<meta property="og:image" content="https://blackestatesales.com/assets/living-room-prints-los-angeles.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1F3FBF">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%231F3FBF'/%3E%3Ctext x='32' y='45' font-family='Impact,sans-serif' font-size='34' fill='%23fff' text-anchor='middle'%3EBES%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand"><a class="logo" href="/">BLACK ESTATE SALES</a><span class="sub">a Safekeeping project</span></div>
+    <nav aria-label="Main">
+      <a href="/#cities">Find sales</a>
+      <a href="/family-help">Family help</a>
+      <a href="/#past">Past sales</a>
+      <a href="/#alerts">Weekly list</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="wrap hero" style="padding-bottom:0">
+    <div class="text">
+      <h1 class="display">Get help with a family estate</h1>
+      <p>Tell us about the home and what's in it. We'll look for a company or organization that will treat it with care.</p>
+    </div>
+  </section>
+
+  <section class="wrap alerts intake">
+    <div class="box">
+      <div class="text">
+        <h2 class="display">What happens next</h2>
+        <p><b>1. We read your request ourselves.</b> Nothing is sent out automatically.</p>
+        <p><b>2. We look for a fit</b> and email you the name of the company or organization.</p>
+        <p><b>3. You decide.</b> We share your details only if you say yes to that name.</p>
+        <p>We can't promise a match in every city. If we don't find one, we'll tell you.</p>
+        <p>Not ready yet? <a href="https://safekeepingirl.com/cultural-custody/">Start at Home</a> is a free guide to recording family stories and caring for what's in the house.</p>
+      </div>
+      <form id="helpForm" data-consent-version="2026-12-29" novalidate>
+        <label>City the home is in<input type="text" name="city" list="cityList" autocomplete="off" placeholder="e.g. Los Angeles, CA" required maxlength="80"></label>
+        <datalist id="cityList"><option value="Atlanta, GA"><option value="Chicago, IL"><option value="New York, NY"><option value="Detroit, MI"><option value="Washington, DC"><option value="Los Angeles, CA"></datalist>
+        <label>When does it need to happen?<select name="timeline"><option value="">Choose one</option><option>Within 2 weeks</option><option>Within 1 to 2 months</option><option>In 3 months or more</option><option>No date yet</option></select></label>
+        <label>Size of the home<select name="house_size"><option value="">Choose one</option><option>Apartment or condo</option><option>House, 1 to 2 bedrooms</option><option>House, 3 to 4 bedrooms</option><option>House, 5 or more bedrooms</option><option>Storage unit or a few rooms</option></select></label>
+        <fieldset><legend>What's in it? Tick all that apply.</legend><label class="check"><input type="checkbox" name="kind" value="Books">Books</label><label class="check"><input type="checkbox" name="kind" value="Art">Art</label><label class="check"><input type="checkbox" name="kind" value="Furniture">Furniture</label><label class="check"><input type="checkbox" name="kind" value="Family papers and photos">Family papers and photos</label><label class="check"><input type="checkbox" name="kind" value="Church and community history">Church and community history</label><label class="check"><input type="checkbox" name="kind" value="Records and music">Records and music</label></fieldset>
+        <label>Anything else we should know about what's there? (optional)<textarea name="details" maxlength="2000"></textarea></label>
+        <fieldset><legend>What would you like to happen?</legend><label class="check"><input type="radio" name="goal" value="sale">Hold an estate sale</label><label class="check"><input type="radio" name="goal" value="buyout">Sell everything to one buyer</label><label class="check"><input type="radio" name="goal" value="donation">Get guidance on donating</label><label class="check"><input type="radio" name="goal" value="not_sure">I'm not sure yet</label></fieldset>
+        <label>Your name (optional)<input type="text" name="contact_name" autocomplete="name" maxlength="120"></label>
+        <label>Email<input type="email" name="email" autocomplete="email" required maxlength="254"></label>
+        <label>Phone (optional)<input type="tel" name="phone" autocomplete="tel" maxlength="40"></label>
+        <label class="hp" aria-hidden="true">Leave this empty<input type="text" name="company" tabindex="-1" autocomplete="off"></label>
+        <label class="check"><input type="checkbox" name="consent" required><span>Black Estate Sales can use these details to look for a company or organization to help me, and contact me about it. My details won't be shared until I say yes to a named one.</span></label>
+        <button class="btn blue" type="submit">Send my request</button>
+        <div class="msg" id="helpMsg" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>Black Estate Sales is a Safekeeping project · <a href="https://safekeepingirl.com">safekeepingirl.com</a></footer>
+<script src="/site.js" defer></script>
+</body>
+</html>

@@ -21,102 +21,17 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebSite","name":"Black Estate Sales","url":"https://blackestatesales.com/","description":"Past Black estate sales, what turns up at them, and how to find them."}
 </script>
-<style>
-  :root { --ink: #14100D; --cream: #FAF0E0; --blue: #1F3FBF; --blue-dk: #152C88; --muted: #3D342A; --pad: clamp(18px, 5vw, 48px);
-    --display: Anton, Impact, sans-serif; --serif: 'Libre Caslon Text', Georgia, serif; --mono: 'Courier Prime', monospace; }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body { margin: 0; background: var(--cream); color: var(--ink); font-family: var(--serif); }
-  a { color: var(--blue); }
-  a:hover { color: var(--blue-dk); }
-  img { display: block; max-width: 100%; }
-  .wrap { max-width: 1160px; margin: 0 auto; padding-left: var(--pad); padding-right: var(--pad); }
-  .display { font-family: var(--display); font-weight: 400; text-transform: uppercase; letter-spacing: 0.01em; text-wrap: balance; margin: 0; }
-  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 0 28px; border-radius: 6px; border: 0; cursor: pointer; font-family: var(--display); font-size: 20px; letter-spacing: 0.04em; text-transform: uppercase; text-decoration: none; }
-  .btn.dark { background: var(--ink); color: var(--cream); }
-  .btn.dark:hover { background: #2B231D; color: var(--cream); }
-  .btn.blue { background: var(--blue); color: #FFFFFF; }
-  .btn.blue:hover { background: var(--blue-dk); color: #FFFFFF; }
-
-  header.top { background: var(--blue); color: #FFFFFF; }
-  header.top .wrap { padding-top: 18px; padding-bottom: 18px; display: flex; flex-wrap: wrap; gap: 14px 24px; justify-content: space-between; align-items: center; }
-  .logo { font-family: var(--display); font-size: 26px; letter-spacing: 0.05em; color: #FFFFFF; text-decoration: none; }
-  .logo:hover { color: #FFFFFF; }
-  .brand { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
-  .brand .sub { font-family: var(--mono); font-size: 13px; }
-  header.top nav { display: flex; flex-wrap: wrap; gap: 8px 22px; font-family: var(--mono); font-size: 15px; }
-  header.top nav a { color: #FFFFFF; text-decoration: none; }
-  header.top nav a:hover { text-decoration: underline; color: #FFFFFF; }
-
-  .hero { display: flex; flex-wrap: wrap; gap: 48px; align-items: center; padding-top: 64px; padding-bottom: 48px; }
-  .hero .text { flex: 1 1 440px; display: flex; flex-direction: column; gap: 20px; }
-  .hero h1 { font-size: clamp(52px, 8vw, 80px); line-height: 0.95; }
-  .hero p { margin: 0; font-size: 20px; line-height: 1.55; max-width: 540px; color: var(--muted); }
-  .hero .btn { align-self: flex-start; }
-  .hero figure { flex: 1 1 420px; min-width: 0; max-width: 540px; margin: 0; display: flex; flex-direction: column; gap: 14px; }
-  .hero figure img { width: 100%; height: auto; aspect-ratio: 4/3; object-fit: cover; border-radius: 6px; box-shadow: 10px 10px 0 var(--blue); }
-  .hero figcaption { font-size: 15px; }
-
-  .about { background: #FFFFFF; border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); }
-  .about .wrap { padding-top: 56px; padding-bottom: 56px; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 36px; }
-  .about h2 { font-size: 34px; margin-bottom: 10px; }
-  .about p { margin: 0; font-size: 17px; line-height: 1.6; }
-
-  .past { padding-top: 64px; padding-bottom: 64px; display: flex; flex-direction: column; gap: 24px; }
-  .past h2 { font-size: 40px; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
-  .grid figure { margin: 0; display: flex; flex-direction: column; gap: 8px; }
-  .grid img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 4px; }
-  .grid figcaption { font-size: 15px; }
-
-  .turns { background: var(--blue); color: #FFFFFF; }
-  .turns .wrap { padding-top: 56px; padding-bottom: 56px; display: flex; flex-direction: column; gap: 24px; }
-  .turns h2 { font-size: 40px; }
-  .chips { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; font-family: var(--mono); font-size: 16px; font-weight: 700; }
-  .chips div { border: 2px solid #FFFFFF; border-radius: 6px; padding: 16px; }
-
-  .alerts { padding-top: 64px; padding-bottom: 64px; }
-  .alerts .box { background: #FFFFFF; border: 2px solid var(--ink); border-radius: 8px; padding: clamp(22px, 4vw, 40px); display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start; }
-  .alerts .text { flex: 1 1 360px; display: flex; flex-direction: column; gap: 12px; }
-  .alerts .kicker { font-family: var(--mono); font-size: 13px; font-weight: 700; letter-spacing: 0.12em; color: var(--blue); }
-  .alerts h2 { font-size: clamp(34px, 5vw, 44px); line-height: 1; }
-  .alerts p { margin: 0; font-size: 17px; line-height: 1.55; }
-  .alerts form { flex: 1 1 360px; display: flex; flex-direction: column; gap: 14px; }
-  .alerts label { font-family: var(--mono); font-size: 14px; font-weight: 700; display: flex; flex-direction: column; gap: 6px; }
-  .alerts input { height: 52px; padding: 0 16px; font-size: 17px; font-family: var(--serif); border: 2px solid var(--ink); border-radius: 6px; background: var(--cream); color: var(--ink); }
-  .alerts input:focus { outline: 3px solid var(--blue); outline-offset: 1px; }
-  .alerts .fine { font-size: 13px; line-height: 1.5; color: var(--muted); font-family: var(--serif); }
-  .alerts .msg { font-family: var(--mono); font-size: 15px; font-weight: 700; min-height: 22px; }
-  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
-
-  .shop { padding-top: 0; padding-bottom: 64px; display: flex; flex-wrap: wrap; gap: 40px; }
-  .shop .tips { flex: 1 1 460px; display: flex; flex-direction: column; gap: 14px; }
-  .shop h2 { font-size: 40px; }
-  .shop .tips div { font-size: 16px; line-height: 1.55; }
-  .card { flex: 1 1 340px; background: #FFFFFF; border: 2px solid var(--ink); border-radius: 6px; padding: 26px; display: flex; flex-direction: column; gap: 12px; align-self: flex-start; }
-  .card .k { font-family: var(--mono); font-size: 13px; font-weight: 700; color: var(--blue); }
-  .card .t { font-family: var(--display); font-size: 26px; line-height: 1.05; text-transform: uppercase; }
-  .card .d { font-size: 15px; line-height: 1.55; }
-  .card a { font-family: var(--mono); font-weight: 700; }
-
-  .rundown { background: var(--ink); color: var(--cream); }
-  .rundown .wrap { padding-top: 56px; padding-bottom: 56px; display: flex; flex-wrap: wrap; gap: 28px; align-items: center; justify-content: space-between; }
-  .rundown .text { flex: 1 1 480px; display: flex; flex-direction: column; gap: 10px; }
-  .rundown h2 { font-size: 40px; }
-  .rundown p { margin: 0; font-size: 17px; line-height: 1.55; color: #E3D7C3; }
-  footer { padding: 24px var(--pad) 36px; font-family: var(--mono); font-size: 14px; color: #5A5044; text-align: center; }
-  footer a { color: #5A5044; }
-</style>
+<link rel="stylesheet" href="/site.css">
 </head>
 <body>
 <header class="top">
   <div class="wrap">
     <div class="brand"><a class="logo" href="/">BLACK ESTATE SALES</a><span class="sub">a Safekeeping project</span></div>
     <nav aria-label="Main">
-      <a href="#past">Past sales</a>
-      <a href="#turns">What turns up</a>
-      <a href="#shop">How to shop one</a>
-      <a href="#alerts">The Rundown</a>
+      <a href="/#cities">Find sales</a>
+      <a href="/family-help">Family help</a>
+      <a href="/#past">Past sales</a>
+      <a href="/#alerts">Weekly list</a>
     </nav>
   </div>
 </header>
@@ -125,13 +40,33 @@
   <section class="wrap hero">
     <div class="text">
       <h1 class="display">Where Black family history goes up for sale</h1>
-      <p>Black estate sales hold books, records, art and family papers you won't find anywhere else. Here's what they are, what turns up, and how to get there first.</p>
-      <a class="btn dark" href="#alerts">Get the weekend list</a>
+      <p>Black estate sales hold books, records, art and family papers you won't find anywhere else. Find them in your city, or get help with a home your own family is clearing.</p>
     </div>
     <figure>
       <img src="/assets/black-panther-1977-detroit.jpg" alt="A July 23, 1977 issue of The Black Panther newspaper among costume jewelry at a Detroit estate sale" width="1200" height="900" fetchpriority="high">
       <figcaption><b>Detroit</b> · <i>The Black Panther</i>, July 23, 1977</figcaption>
     </figure>
+  </section>
+
+  <section id="cities" class="wrap doors">
+    <div class="door sales">
+      <h2 class="display">I'm looking for sales</h2>
+      <p>Pick your city to see how to find Black estate sales there, and sign up free.</p>
+      <ul class="cities">
+        <li><a href="/atlanta">Atlanta</a></li>
+        <li><a href="/chicago">Chicago</a></li>
+        <li><a href="/new-york">New York</a></li>
+        <li><a href="/detroit">Detroit</a></li>
+        <li><a href="/washington-dc">Washington, DC</a></li>
+        <li><a href="/los-angeles">Los Angeles</a></li>
+      </ul>
+      <a class="btn light" href="#alerts">My city isn't here</a>
+    </div>
+    <div class="door family">
+      <h2 class="display">I need help with a family estate</h2>
+      <p>Tell us about the home and what's in it. We'll look for a company or organization that respects the history, and we won't share your details until you say yes to a named one.</p>
+      <a class="btn blue" href="/family-help">Get help</a>
+    </div>
   </section>
 
   <section class="about">
@@ -166,15 +101,15 @@
   <section id="alerts" class="wrap alerts">
     <div class="box">
       <div class="text">
-        <div class="kicker">THE RUNDOWN · EVERY THURSDAY</div>
+        <div class="kicker">THE WEEKLY LIST · EVERY THURSDAY</div>
         <h2 class="display">Never miss a sale near you</h2>
-        <p>The Rundown lists the weekend's Black estate sales every Thursday, before they open. Tell us your city so we know where to look next.</p>
+        <p>Our weekly list, also called Black Estate Sales, comes out every Thursday on Substack, before the weekend. It covers Black estate sales, plus The Edits: regular estate sales picked with a particular eye. City signup is free. The full list is for paid subscribers.</p>
       </div>
-      <form id="alertForm" novalidate>
+      <form id="alertForm" data-source="blackestatesales.com" novalidate>
         <label>Email<input type="email" name="email" autocomplete="email" required maxlength="254"></label>
         <label>Your city<input type="text" name="city" autocomplete="address-level2" placeholder="e.g. Atlanta, GA" required maxlength="80"></label>
         <label class="hp" aria-hidden="true">Leave this empty<input type="text" name="company" tabindex="-1" autocomplete="off"></label>
-        <button class="btn blue" type="submit">Get The Rundown</button>
+        <button class="btn blue" type="submit">Sign up free</button>
         <div class="msg" id="alertMsg" role="status" aria-live="polite"></div>
         <div class="fine">You'll finish subscribing on Substack next. We may also email you about sales in your city, including labeled sales from partner estate sale companies. Unsubscribe anytime.</div>
       </form>
@@ -192,7 +127,7 @@
     <div class="card">
       <div class="k">FREE GUIDE</div>
       <div class="t">Clearing a loved one's home?</div>
-      <div class="d">Start with what's worth keeping. <i>Start at Home</i> is a free guide to recording family stories and caring for what's already in the house.</div>
+      <div class="d">If you need a company, <a href="/family-help">tell us about the home</a>. If you're just starting, begin with what's worth keeping. <i>Start at Home</i> is a free guide to recording family stories and caring for what's already in the house.</div>
       <a href="https://safekeepingirl.com/cultural-custody/">Get the free guide →</a>
     </div>
   </section>
@@ -201,48 +136,15 @@
     <div class="wrap">
       <div class="text">
         <h2 class="display">Don't join the Too Late Club</h2>
-        <p>The Rundown lists the weekend's Black estate sales every Thursday, before they open.</p>
+        <p>Get the weekly list every Thursday, before the weekend's sales open.</p>
       </div>
-      <a class="btn blue" href="https://safekeepingirl.substack.com/subscribe">Get The Rundown</a>
+      <a class="btn blue" href="https://safekeepingirl.substack.com/subscribe">Get the weekly list</a>
     </div>
   </section>
 </main>
 
 <footer>Black Estate Sales is a Safekeeping project · <a href="https://safekeepingirl.com">safekeepingirl.com</a></footer>
 
-<script>
-(() => {
-  const SUPABASE_URL = "https://deeuvcgppbyxflvrelzy.supabase.co";
-  const SUPABASE_KEY = "sb_publishable_xySGLwiTEcmqO2vUInkWDA_cbxeFccW";
-  const form = document.getElementById("alertForm");
-  const msg = document.getElementById("alertMsg");
-  const btn = form.querySelector("button");
-  form.addEventListener("submit", async (e) => {
-    e.preventDefault();
-    const email = form.email.value.trim();
-    const city = form.city.value.trim().replace(/\s+/g, " ");
-    if (form.company.value) return;
-    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { msg.style.color = "#B3261E"; msg.textContent = "Please enter a valid email."; form.email.focus(); return; }
-    if (city.length < 2) { msg.style.color = "#B3261E"; msg.textContent = "Please add your city."; form.city.focus(); return; }
-    btn.disabled = true; msg.style.color = ""; msg.textContent = "Signing you up…";
-    try {
-      const res = await fetch(`${SUPABASE_URL}/rest/v1/sale_alert_signups`, {
-        method: "POST",
-        headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}`, "Content-Type": "application/json", Prefer: "return=minimal" },
-        body: JSON.stringify({ email, city, source: "blackestatesales.com" }),
-      });
-      if (res.ok || res.status === 409) {
-        msg.style.color = "#1F3FBF";
-        msg.textContent = `Got it, ${city}. Taking you to The Rundown…`;
-        form.reset();
-        setTimeout(() => { window.location.href = "https://safekeepingirl.substack.com/subscribe?email=" + encodeURIComponent(email); }, 700);
-      } else { throw new Error(res.status); }
-    } catch {
-      msg.style.color = "#B3261E";
-      msg.textContent = "Something went wrong. Please try again.";
-    } finally { btn.disabled = false; }
-  });
-})();
-</script>
+<script src="/site.js" defer></script>
 </body>
 </html>

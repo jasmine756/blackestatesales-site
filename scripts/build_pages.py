@@ -1,0 +1,235 @@
+#!/usr/bin/env python3
+"""Writes the city pages, family-help.html and sitemap.xml.
+
+To add a city: add an entry to CITIES, run `python3 scripts/build_pages.py`,
+then add its link to the city buttons in index.html.
+City pages never list sales. Sales go in the paid weekly list on Substack.
+"""
+from html import escape
+from pathlib import Path
+from urllib.parse import quote
+
+ROOT = Path(__file__).resolve().parent.parent
+SITE = "https://blackestatesales.com"
+
+CITIES = [
+    dict(slug="atlanta", name="Atlanta", value="Atlanta, GA",
+         intro="Atlanta homes can hold decades of college, church and civil rights history. Here's how to find the estate sales where it turns up.",
+         areas=["Collier Heights", "Cascade Heights", "West End", "Southwest Atlanta", "East Point", "Decatur"],
+         look="Yearbooks and papers from Morehouse, Spelman, Clark Atlanta and Morris Brown, church anniversary books, and soul and gospel records.",
+         photos=[("baldwin-leroi-jones-atlanta.jpg", "Paperbacks by LeRoi Jones and James Baldwin, a typed Atlanta University paper and a cassette on a trunk", "Baldwin, LeRoi Jones and an Atlanta University paper"),
+                 ("earth-wind-fire-atlanta.jpg", "A table of records including Earth, Wind and Fire, Michael Jackson's Off the Wall and Marvin Gaye", "a table of Earth, Wind & Fire")]),
+    dict(slug="chicago", name="Chicago", value="Chicago, IL",
+         intro="Chicago was home to Ebony and Jet, and many South Side families kept their copies. Here's how to find the estate sales where that history turns up.",
+         areas=["Bronzeville", "Chatham", "South Shore", "Pill Hill", "Hyde Park", "Morgan Park"],
+         look="Runs of Ebony and Jet, social club and charm school programs, political buttons and signs, and blues, gospel and house records.",
+         photos=[("charm-school-programs-chicago.jpg", "Programs from the Cari Scott School of Modeling and Charm graduation shows, 1959 to 1966", "charm school programs, 1959 to 1966"),
+                 ("history-library-chicago.jpg", "A sideboard of Black history books, an Obama for Illinois sign and satin jackets on a staircase", "a Black history library, with a campaign sign")]),
+    dict(slug="new-york", name="New York", value="New York, NY",
+         intro="From Harlem brownstones to houses in southeast Queens and Newark, New York area homes hold art, books and music. Here's how to find the estate sales where they turn up.",
+         areas=["Harlem", "Bedford-Stuyvesant", "St. Albans", "Mount Vernon", "Newark", "East Orange"],
+         look="Playbills and concert programs, jazz records, signed books, prints by Black artists, and church and lodge papers.",
+         photos=[]),
+    dict(slug="detroit", name="Detroit", value="Detroit, MI",
+         intro="Detroit homes can hold Motown, union and Black press history in one living room. Here's how to find the estate sales where it turns up.",
+         areas=["Boston-Edison", "Russell Woods", "Conant Gardens", "Palmer Woods", "Sherwood Forest", "Southfield"],
+         look="Motown and gospel records, auto union papers and pins, Black newspapers, and church fans and programs.",
+         photos=[("black-panther-1977-detroit.jpg", "A July 23, 1977 issue of The Black Panther newspaper among costume jewelry at a Detroit estate sale", "The Black Panther, July 23, 1977")]),
+    dict(slug="washington-dc", name="Washington, DC", value="Washington, DC",
+         intro="The DC area includes Howard University and Prince George's County, and many homes hold school, church and government career papers. Here's how to find the estate sales where they turn up.",
+         areas=["LeDroit Park", "Brookland", "Petworth", "Shepherd Park", "Mitchellville", "Fort Washington"],
+         look="Howard yearbooks and programs, sorority and fraternity items, go-go and soul records, and inauguration and march souvenirs.",
+         photos=[("diana-ross-tavares-dc.jpg", "A box of records with Diana Ross's The Boss and Tavares' Supercharged", "Diana Ross and Tavares in a box")]),
+    dict(slug="los-angeles", name="Los Angeles", value="Los Angeles, CA",
+         intro="Los Angeles families kept art, film and music history at home. Here's how to find the estate sales where it turns up.",
+         areas=["Leimert Park", "View Park-Windsor Hills", "Baldwin Hills", "West Adams", "Inglewood", "Compton"],
+         look="Framed prints and paintings by Black artists, Golden State Mutual calendars and papers, film and music memorabilia, and Ebony and Jet.",
+         photos=[("living-room-prints-los-angeles.jpg", "Two framed prints of Black women and children leaning on a living room sofa", "the living room prints")]),
+]
+
+ICON = """<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%231F3FBF'/%3E%3Ctext x='32' y='45' font-family='Impact,sans-serif' font-size='34' fill='%23fff' text-anchor='middle'%3EBES%3C/text%3E%3C/svg%3E">"""
+
+
+def page(slug, title, desc, image, main):
+    url = f"{SITE}/{slug}"
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{escape(title)}</title>
+<meta name="description" content="{escape(desc)}">
+<link rel="canonical" href="{url}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Black Estate Sales">
+<meta property="og:title" content="{escape(title)}">
+<meta property="og:description" content="{escape(desc)}">
+<meta property="og:url" content="{url}">
+<meta property="og:image" content="{SITE}/assets/{image}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1F3FBF">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+{ICON}
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand"><a class="logo" href="/">BLACK ESTATE SALES</a><span class="sub">a Safekeeping project</span></div>
+    <nav aria-label="Main">
+      <a href="/#cities">Find sales</a>
+      <a href="/family-help">Family help</a>
+      <a href="/#past">Past sales</a>
+      <a href="/#alerts">Weekly list</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+{main}
+</main>
+
+<footer>Black Estate Sales is a Safekeeping project · <a href="https://safekeepingirl.com">safekeepingirl.com</a></footer>
+<script src="/site.js" defer></script>
+</body>
+</html>
+"""
+
+
+def city_page(c):
+    n = escape(c["name"])
+    help_url = "/family-help?city=" + quote(c["value"])
+    first = c["photos"][0] if c["photos"] else None
+    hero_fig = rest = ""
+    if first:
+        hero_fig = f"""
+    <figure>
+      <img src="/assets/{first[0]}" alt="{escape(first[1])}" fetchpriority="high">
+      <figcaption><b>{n}</b> · {escape(first[2])}</figcaption>
+    </figure>"""
+    if len(c["photos"]) > 1:
+        rest = '\n    <div class="grid">' + "".join(
+            f'<figure><img loading="lazy" src="/assets/{f}" alt="{escape(a)}"><figcaption><b>{n}</b> · {escape(t)}</figcaption></figure>'
+            for f, a, t in c["photos"][1:]) + "</div>"
+    others = "\n".join(f'      <li><a href="/{o["slug"]}">{escape(o["name"])}</a></li>' for o in CITIES if o is not c)
+    main = f"""  <section class="wrap hero">
+    <div class="text">
+      <h1 class="display">Black estate sales in {n}</h1>
+      <p>{escape(c["intro"])}</p>
+      <a class="btn dark" href="#alerts">Sign up free</a>
+    </div>{hero_fig}
+  </section>
+
+  <div class="band"><section class="wrap section">
+    <h2 class="display">Where to find them in {n}</h2>
+    <p>Few sales are advertised as Black estate sales, so you have to read the listings closely.</p>
+    <ul>
+      <li><b>Search by neighborhood.</b> Try {escape(", ".join(c["areas"][:-1]))} and {escape(c["areas"][-1])}.</li>
+      <li><b>Study the photos.</b> Bookshelves, record crates and what's on the walls tell you more than the title does.</li>
+      <li><b>Know what to look for.</b> {escape(c["look"])}</li>
+      <li><b>Check on Thursday.</b> Many weekend sales are posted only a few days ahead.</li>
+    </ul>{rest}
+  </section></div>
+
+  <section class="wrap section">
+    <h2 class="display">How the weekly list works</h2>
+    <p>We do that searching for you. Our weekly list, also called Black Estate Sales, comes out every Thursday on Substack, before the weekend.</p>
+    <p>Some weeks there aren't many Black estate sales. So the list also carries The Edits: regular estate sales picked with a particular eye.</p>
+    <p>City signup is free. The full list is for paid subscribers.</p>
+  </section>
+
+  <section id="alerts" class="wrap alerts" style="padding-top:0">
+    <div class="box">
+      <div class="text">
+        <div class="kicker">FREE CITY SIGNUP</div>
+        <h2 class="display">Never miss a sale near you</h2>
+        <p>Tell us where you shop so we know where to look. You'll go to Substack next, where you can choose the weekly list.</p>
+      </div>
+      <form id="alertForm" data-source="blackestatesales.com/{c["slug"]}" novalidate>
+        <label>Email<input type="email" name="email" autocomplete="email" required maxlength="254"></label>
+        <label>Your city<input type="text" name="city" value="{escape(c["value"])}" autocomplete="address-level2" required maxlength="80"></label>
+        <label class="hp" aria-hidden="true">Leave this empty<input type="text" name="company" tabindex="-1" autocomplete="off"></label>
+        <button class="btn blue" type="submit">Sign up free</button>
+        <div class="msg" id="alertMsg" role="status" aria-live="polite"></div>
+        <div class="fine">You'll finish subscribing on Substack next. We may also email you about sales in your city, including labeled sales from partner estate sale companies. Unsubscribe anytime.</div>
+      </form>
+    </div>
+  </section>
+
+  <div class="band dark"><section class="wrap section">
+    <h2 class="display">Clearing a family home in {n}?</h2>
+    <p>Tell us about the home and what's in it. We'll look for a company or organization that respects the history, and we won't share your details until you say yes to a named one.</p>
+    <a class="btn blue" href="{help_url}">Get help with an estate</a>
+  </section></div>
+
+  <section class="wrap section">
+    <h2 class="display">Other cities</h2>
+    <ul class="cities">
+{others}
+    </ul>
+  </section>"""
+    return page(c["slug"], f'Black Estate Sales in {c["name"]}: How to Find Them',
+                f'How to find Black estate sales in {c["name"]}: where to look, what turns up, the weekly list, and help for families clearing a home.',
+                first[0] if first else "black-panther-1977-detroit.jpg", main)
+
+
+def options(items):
+    return '<option value="">Choose one</option>' + "".join(f"<option>{escape(i)}</option>" for i in items)
+
+
+def help_page():
+    kinds = "".join(f'<label class="check"><input type="checkbox" name="kind" value="{k}">{k}</label>' for k in
+                    ["Books", "Art", "Furniture", "Family papers and photos", "Church and community history", "Records and music"])
+    goals = "".join(f'<label class="check"><input type="radio" name="goal" value="{v}">{t}</label>' for v, t in [
+        ("sale", "Hold an estate sale"), ("buyout", "Sell everything to one buyer"),
+        ("donation", "Get guidance on donating"), ("not_sure", "I'm not sure yet")])
+    cities = "".join(f'<option value="{escape(c["value"])}">' for c in CITIES)
+    main = f"""  <section class="wrap hero" style="padding-bottom:0">
+    <div class="text">
+      <h1 class="display">Get help with a family estate</h1>
+      <p>Tell us about the home and what's in it. We'll look for a company or organization that will treat it with care.</p>
+    </div>
+  </section>
+
+  <section class="wrap alerts intake">
+    <div class="box">
+      <div class="text">
+        <h2 class="display">What happens next</h2>
+        <p><b>1. We read your request ourselves.</b> Nothing is sent out automatically.</p>
+        <p><b>2. We look for a fit</b> and email you the name of the company or organization.</p>
+        <p><b>3. You decide.</b> We share your details only if you say yes to that name.</p>
+        <p>We can't promise a match in every city. If we don't find one, we'll tell you.</p>
+        <p>Not ready yet? <a href="https://safekeepingirl.com/cultural-custody/">Start at Home</a> is a free guide to recording family stories and caring for what's in the house.</p>
+      </div>
+      <form id="helpForm" data-consent-version="2026-12-29" novalidate>
+        <label>City the home is in<input type="text" name="city" list="cityList" autocomplete="off" placeholder="e.g. Los Angeles, CA" required maxlength="80"></label>
+        <datalist id="cityList">{cities}</datalist>
+        <label>When does it need to happen?<select name="timeline">{options(["Within 2 weeks", "Within 1 to 2 months", "In 3 months or more", "No date yet"])}</select></label>
+        <label>Size of the home<select name="house_size">{options(["Apartment or condo", "House, 1 to 2 bedrooms", "House, 3 to 4 bedrooms", "House, 5 or more bedrooms", "Storage unit or a few rooms"])}</select></label>
+        <fieldset><legend>What's in it? Tick all that apply.</legend>{kinds}</fieldset>
+        <label>Anything else we should know about what's there? (optional)<textarea name="details" maxlength="2000"></textarea></label>
+        <fieldset><legend>What would you like to happen?</legend>{goals}</fieldset>
+        <label>Your name (optional)<input type="text" name="contact_name" autocomplete="name" maxlength="120"></label>
+        <label>Email<input type="email" name="email" autocomplete="email" required maxlength="254"></label>
+        <label>Phone (optional)<input type="tel" name="phone" autocomplete="tel" maxlength="40"></label>
+        <label class="hp" aria-hidden="true">Leave this empty<input type="text" name="company" tabindex="-1" autocomplete="off"></label>
+        <label class="check"><input type="checkbox" name="consent" required><span>Black Estate Sales can use these details to look for a company or organization to help me, and contact me about it. My details won't be shared until I say yes to a named one.</span></label>
+        <button class="btn blue" type="submit">Send my request</button>
+        <div class="msg" id="helpMsg" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </section>"""
+    return page("family-help", "Help With a Family Estate | Black Estate Sales",
+                "Clearing a family home? Tell us what's in it and we'll look for an estate sale company, buyer or donation guidance that respects the history.",
+                "living-room-prints-los-angeles.jpg", main)
+
+
+for c in CITIES:
+    (ROOT / f'{c["slug"]}.html').write_text(city_page(c))
+(ROOT / "family-help.html").write_text(help_page())
+urls = [""] + ["family-help"] + [c["slug"] for c in CITIES]
+(ROOT / "sitemap.xml").write_text(
+    '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+    + "".join(f"  <url><loc>{SITE}/{u}</loc></url>\n" for u in urls) + "</urlset>\n")
