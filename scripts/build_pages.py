@@ -29,7 +29,8 @@ CITIES = [
          intro="From Harlem brownstones to houses in southeast Queens and Newark, New York area homes hold art, books and music. Here's how to find the estate sales where they turn up.",
          areas=["Harlem", "Bedford-Stuyvesant", "St. Albans", "Mount Vernon", "Newark", "East Orange"],
          look="Playbills and concert programs, jazz records, signed books, prints by Black artists, and church and lodge papers.",
-         photos=[]),
+         photos=[("portrait-wall-baseball-jazz.jpg", "A wood-paneled wall of framed portraits and prints, with photos of a saxophone player and two baseball players", "a wall of portraits, jazz and baseball", "New York City"),
+                 ("marvin-gaye-print-corner-shelf.jpg", "A framed Marvin Gaye print, a corner shelf of figurines and a painting of a woman in a white lace top and red skirt", "a Marvin Gaye print, figurines and a painting", "Newark")]),
     dict(slug="detroit", name="Detroit", value="Detroit, MI",
          intro="Detroit homes can hold Motown, union and Black press history in one living room. Here's how to find the estate sales where it turns up.",
          areas=["Boston-Edison", "Russell Woods", "Conant Gardens", "Palmer Woods", "Sherwood Forest", "Southfield"],
@@ -98,6 +99,11 @@ def page(slug, title, desc, image, main):
 """
 
 
+def place(c, photo):
+    """A photo's caption uses the page's city unless the photo names its own."""
+    return photo[3] if len(photo) > 3 else c["name"]
+
+
 def city_page(c):
     n = escape(c["name"])
     help_url = "/family-help?city=" + quote(c["value"])
@@ -107,12 +113,12 @@ def city_page(c):
         hero_fig = f"""
     <figure>
       <img src="/assets/{first[0]}" alt="{escape(first[1])}" fetchpriority="high">
-      <figcaption><b>{n}</b> · {escape(first[2])}</figcaption>
+      <figcaption><b>{escape(place(c, first))}</b> · {escape(first[2])}</figcaption>
     </figure>"""
     if len(c["photos"]) > 1:
         rest = '\n    <div class="grid">' + "".join(
-            f'<figure><img loading="lazy" src="/assets/{f}" alt="{escape(a)}"><figcaption><b>{n}</b> · {escape(t)}</figcaption></figure>'
-            for f, a, t in c["photos"][1:]) + "</div>"
+            f'<figure><img loading="lazy" src="/assets/{p[0]}" alt="{escape(p[1])}"><figcaption><b>{escape(place(c, p))}</b> · {escape(p[2])}</figcaption></figure>'
+            for p in c["photos"][1:]) + "</div>"
     others = "\n".join(f'      <li><a href="/{o["slug"]}">{escape(o["name"])}</a></li>' for o in CITIES if o is not c)
     main = f"""  <section class="wrap hero">
     <div class="text">
