@@ -15,7 +15,7 @@ SITE = "https://blackestatesales.com"
 CITIES = [
     dict(slug="atlanta", name="Atlanta", value="Atlanta, GA",
          intro="Atlanta homes can hold decades of college, church and civil rights history. Here's how to find the estate sales where it turns up.",
-         areas=["Collier Heights", "Cascade Heights", "West End", "Southwest Atlanta", "East Point", "Decatur"],
+         areas=["Collier Heights", "Cascade Heights", "West End", "Southwest Atlanta", "East Point", "Decatur", "Stone Mountain"],
          look="Yearbooks and papers from Morehouse, Spelman, Clark Atlanta and Morris Brown, church anniversary books, and soul and gospel records.",
          photos=[("baldwin-leroi-jones-atlanta.jpg", "Paperbacks by LeRoi Jones and James Baldwin, a typed Atlanta University paper and a cassette on a trunk", "Baldwin, LeRoi Jones and an Atlanta University paper"),
                  ("earth-wind-fire-atlanta.jpg", "A table of records including Earth, Wind and Fire, Michael Jackson's Off the Wall and Marvin Gaye", "a table of Earth, Wind & Fire")]),
