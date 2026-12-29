@@ -64,7 +64,7 @@ CITIES = [
          intro="Houston is home to Freedmen's Town and Texas Southern University, and many families kept the art, music and papers that came with that history. Here's how to find the estate sales where they turn up.",
          areas=["Third Ward", "Fifth Ward", "Riverside Terrace", "Acres Homes", "Sunnyside", "Missouri City"],
          look="Texas Southern yearbooks, John Biggers prints, records on Houston's Duke and Peacock labels, and Juneteenth and church programs.",
-         photos=[("dice-game-print-houston.jpg", "A gold-framed print of three men playing a dice game on a city street, hanging beside a blue velvet curtain", "a gold-framed print of a dice game")]),
+         photos=[("the-tiger-1948-yearbook-houston.jpg", "The gray leather-look cover of a 1948 yearbook called The Tiger, with a raised maroon tiger", "The Tiger yearbook, 1948")]),
     dict(slug="nashville", name="Nashville", value="Nashville, TN",
          intro="Nashville is home to Fisk, Meharry and Tennessee State, and Jefferson Street was a center of Black music. Here's how to find the estate sales where that history turns up.",
          areas=["North Nashville", "Jefferson Street", "Bordeaux", "Haynes Heights", "Whites Creek", "Antioch"],
