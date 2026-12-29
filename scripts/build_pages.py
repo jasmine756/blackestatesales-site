@@ -55,6 +55,16 @@ CITIES = [
          areas=["West Oakland", "East Oakland", "North Oakland", "Maxwell Park", "South Berkeley", "Richmond"],
          look="Black Panther newspapers and posters, Pullman porter and union papers, blues, funk and gospel records, and Black studies books.",
          photos=[("living-room-oakland.jpg", "A wood-paneled living room at an estate sale with a turntable and stereo, a framed print, art glass, pottery, books and a red patterned rug", "a living room of art glass, pottery, books and a stereo")]),
+    dict(slug="dallas", name="Dallas", value="Dallas, TX",
+         intro="Dallas has deep roots in blues, Black colleges and church life. Here's how to find the estate sales where that history turns up.",
+         areas=["South Dallas", "Oak Cliff", "Hamilton Park", "Highland Hills", "DeSoto", "Cedar Hill"],
+         look="Yearbooks and papers from Bishop College and Paul Quinn College, blues and gospel records, Juneteenth programs, and church anniversary books.",
+         photos=[]),
+    dict(slug="houston", name="Houston", value="Houston, TX",
+         intro="Houston is home to Freedmen's Town and Texas Southern University, and many families kept the art, music and papers that came with that history. Here's how to find the estate sales where they turn up.",
+         areas=["Third Ward", "Fifth Ward", "Riverside Terrace", "Acres Homes", "Sunnyside", "Missouri City"],
+         look="Texas Southern yearbooks, John Biggers prints, records on Houston's Duke and Peacock labels, and Juneteenth and church programs.",
+         photos=[]),
 ]
 
 ICON = """<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%231F3FBF'/%3E%3Ctext x='32' y='45' font-family='Impact,sans-serif' font-size='34' fill='%23fff' text-anchor='middle'%3EBES%3C/text%3E%3C/svg%3E">"""
