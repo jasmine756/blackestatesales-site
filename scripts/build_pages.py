@@ -133,7 +133,7 @@ def city_page(c):
     <div class="text">
       <h1 class="display">Black estate sales in {n}</h1>
       <p>{escape(c["intro"])}</p>
-      <a class="btn dark" href="#alerts">Sign up free</a>
+      <a class="btn dark" href="#alerts">Sign up</a>
     </div>{hero_fig}
   </section>
 
@@ -152,13 +152,11 @@ def city_page(c):
     <h2 class="display">How the weekly list works</h2>
     <p>We do that searching for you. Our weekly list, also called Black Estate Sales, comes out every Thursday on Substack, before the weekend.</p>
     <p>Some weeks there aren't many Black estate sales. So the list also carries The Edits: regular estate sales picked with a particular eye.</p>
-    <p>City signup is free. The full list is for paid subscribers.</p>
   </section>
 
   <section id="alerts" class="wrap alerts" style="padding-top:0">
     <div class="box">
       <div class="text">
-        <div class="kicker">FREE CITY SIGNUP</div>
         <h2 class="display">Never miss a sale near you</h2>
         <p>Tell us where you shop so we know where to look. You'll go to Substack next, where you can choose the weekly list.</p>
       </div>
@@ -166,7 +164,7 @@ def city_page(c):
         <label>Email<input type="email" name="email" autocomplete="email" required maxlength="254"></label>
         <label>Your city<input type="text" name="city" value="{escape(c["value"])}" autocomplete="address-level2" required maxlength="80"></label>
         <label class="hp" aria-hidden="true">Leave this empty<input type="text" name="company" tabindex="-1" autocomplete="off"></label>
-        <button class="btn blue" type="submit">Sign up free</button>
+        <button class="btn blue" type="submit">Sign up</button>
         <div class="msg" id="alertMsg" role="status" aria-live="polite"></div>
         <div class="fine">You'll finish subscribing on Substack next. We may also email you about sales in your city, including labeled sales from partner estate sale companies. Unsubscribe anytime.</div>
       </form>
@@ -216,7 +214,7 @@ def help_page():
         <p><b>2. We look for a fit</b> and email you the name of the company or organization.</p>
         <p><b>3. You decide.</b> We share your details only if you say yes to that name.</p>
         <p>We can't promise a match in every city. If we don't find one, we'll tell you.</p>
-        <p>Not ready yet? <a href="https://safekeepingirl.com/cultural-custody/">Start at Home</a> is a free guide to recording family stories and caring for what's in the house.</p>
+        <p>Not ready yet? <a href="https://safekeepingirl.com/cultural-custody/">Start at Home</a> is a guide to recording family stories and caring for what's in the house.</p>
       </div>
       <form id="helpForm" data-consent-version="2026-12-29" novalidate>
         <label>City the home is in<input type="text" name="city" list="cityList" autocomplete="off" placeholder="e.g. Los Angeles, CA" required maxlength="80"></label>
