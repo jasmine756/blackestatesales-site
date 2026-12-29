@@ -69,12 +69,12 @@ CITIES = [
          intro="Nashville is home to Fisk, Meharry and Tennessee State, and Jefferson Street was a center of Black music. Here's how to find the estate sales where that history turns up.",
          areas=["North Nashville", "Jefferson Street", "Bordeaux", "Haynes Heights", "Whites Creek", "Antioch"],
          look="Yearbooks and papers from Fisk, Meharry and Tennessee State, Fisk Jubilee Singers programs, R&B and gospel records, and Baptist hymnals and church books.",
-         photos=[]),
+         photos=[("romare-bearden-print-nashville.jpg", "A framed Romare Bearden museum print of an ark on blue and green waves", "a framed Romare Bearden print")]),
     dict(slug="new-orleans", name="New Orleans", value="New Orleans, LA",
          intro="New Orleans families kept jazz, Carnival and Creole history at home. Here's how to find the estate sales where it turns up.",
          areas=["Tremé", "Seventh Ward", "Gentilly", "Pontchartrain Park", "Algiers", "New Orleans East"],
          look="Jazz and brass band records, Zulu and other Carnival keepsakes, Dillard and Xavier yearbooks, and social aid and pleasure club items.",
-         photos=[]),
+         photos=[("great-negroes-past-and-present-new-orleans.jpg", "A paperback copy of Great Negroes Past and Present in front of a shelf of books", "a copy of Great Negroes Past and Present")]),
 ]
 
 ICON = """<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%231F3FBF'/%3E%3Ctext x='32' y='45' font-family='Impact,sans-serif' font-size='34' fill='%23fff' text-anchor='middle'%3EBES%3C/text%3E%3C/svg%3E">"""
