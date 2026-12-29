@@ -54,7 +54,7 @@ CITIES = [
          intro="Oakland is where the Black Panther Party began, and where many railroad porters and shipyard workers made their homes. Here's how to find the estate sales where that history turns up.",
          areas=["West Oakland", "East Oakland", "North Oakland", "Maxwell Park", "South Berkeley", "Richmond"],
          look="Black Panther newspapers and posters, Pullman porter and union papers, blues, funk and gospel records, and Black studies books.",
-         photos=[]),
+         photos=[("living-room-oakland.jpg", "A wood-paneled living room at an estate sale with a turntable and stereo, a framed print, art glass, pottery, books and a red patterned rug", "a living room of art glass, pottery, books and a stereo")]),
 ]
 
 ICON = """<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%231F3FBF'/%3E%3Ctext x='32' y='45' font-family='Impact,sans-serif' font-size='34' fill='%23fff' text-anchor='middle'%3EBES%3C/text%3E%3C/svg%3E">"""
