@@ -78,4 +78,49 @@
       } finally { btn.disabled = false; }
     });
   }
+
+  // Estate sale submitted for the weekly list
+  const saleForm = document.getElementById("saleForm");
+  if (saleForm) {
+    const f = saleForm.elements;
+    const msg = document.getElementById("saleMsg");
+    const btn = saleForm.querySelector("button");
+    const isLink = (v) => /^https?:\/\/[^\s.]+\.\S+$/i.test(v);
+    const stop = (text, field) => { say(msg, text, ERR); field.focus(); };
+    saleForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (f.company.value) return;
+      for (const [name, text] of [["company_name", "Please add your company name."], ["contact_name", "Please add your name."]])
+        if (!clean(f[name].value)) return stop(text, f[name]);
+      if (!EMAIL.test(f.email.value.trim())) return stop("Please enter a valid email.", f.email);
+      for (const [name, text] of [["city", "Please add the city."], ["neighborhood", "Please add the neighborhood."], ["starts_on", "Please add the first day."], ["ends_on", "Please add the last day."]])
+        if (!clean(f[name].value)) return stop(text, f[name]);
+      if (f.ends_on.value < f.starts_on.value) return stop("The last day is before the first day.", f.ends_on);
+      if (!clean(f.hours.value)) return stop("Please add the hours.", f.hours);
+      if (!clean(f.address.value)) return stop("Please add the street address.", f.address);
+      if (!f.address_rule.value) return stop("Please tell us if we can share the address.", f.address_rule[0]);
+      if (!isLink(f.link.value.trim())) return stop("Please add a full link, starting with https://", f.link);
+      if (f.photos_link.value.trim() && !isLink(f.photos_link.value.trim())) return stop("Please add a full photo link, starting with https://", f.photos_link);
+      if (!f.family.value) return stop("Please answer the question about the family.", f.family[0]);
+      if (!f.consent.checked) return stop("Please tick the box so we can use your sale.", f.consent);
+      const kinds = [...saleForm.querySelectorAll("[name=kind]:checked")].map((k) => k.value).join(", ");
+      btn.disabled = true; say(msg, "Sending…");
+      try {
+        const res = await insert("sale_submissions", {
+          company_name: clean(f.company_name.value), contact_name: clean(f.contact_name.value), contact_email: f.email.value.trim(),
+          city: clean(f.city.value), neighborhood: clean(f.neighborhood.value),
+          starts_on: f.starts_on.value, ends_on: f.ends_on.value, hours: clean(f.hours.value),
+          address: clean(f.address.value), address_rule: f.address_rule.value,
+          contents: [kinds, f.details.value.trim()].filter(Boolean).join("\n") || null,
+          link: f.link.value.trim(), photos_link: f.photos_link.value.trim() || null,
+          family: f.family.value, consent: true, consent_version: saleForm.dataset.consentVersion,
+        });
+        if (!res.ok) throw new Error(res.status);
+        saleForm.reset();
+        say(msg, "Thank you. We have your sale and will look at it for the next list.", OK);
+      } catch {
+        say(msg, "Something went wrong and your sale wasn't sent. Please try again.", ERR);
+      } finally { btn.disabled = false; }
+    });
+  }
 })();

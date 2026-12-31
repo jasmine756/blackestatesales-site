@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Submit an Estate Sale | Black Estate Sales</title>
+<meta name="description" content="Estate sale companies can send an upcoming sale to be considered for the Black Estate Sales weekly list.">
+<link rel="canonical" href="https://blackestatesales.com/submit-a-sale">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Black Estate Sales">
+<meta property="og:title" content="Submit an Estate Sale | Black Estate Sales">
+<meta property="og:description" content="Estate sale companies can send an upcoming sale to be considered for the Black Estate Sales weekly list.">
+<meta property="og:url" content="https://blackestatesales.com/submit-a-sale">
+<meta property="og:image" content="https://blackestatesales.com/assets/living-room-oakland.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1F3FBF">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%231F3FBF'/%3E%3Ctext x='32' y='45' font-family='Impact,sans-serif' font-size='34' fill='%23fff' text-anchor='middle'%3EBES%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand"><a class="logo" href="/">BLACK ESTATE SALES</a><span class="sub">a Safekeeping project</span></div>
+    <nav aria-label="Main">
+      <a href="/#cities">Find sales</a>
+      <a href="/family-help">Family help</a>
+      <a href="/#past">Past sales</a>
+      <a href="/#alerts">Weekly list</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="wrap hero" style="padding-bottom:0">
+    <div class="text">
+      <h1 class="display">Submit an estate sale</h1>
+      <p>Have a sale coming up? Send it to us for the weekly list, even if you only posted it on social media.</p>
+    </div>
+  </section>
+
+  <section class="wrap alerts intake">
+    <div class="box">
+      <div class="text">
+        <h2 class="display">How it works</h2>
+        <p><b>1. Send your sale by Tuesday night.</b> The list comes out every Thursday on Substack, before the weekend.</p>
+        <p><b>2. We read every one.</b> We look for Black estate sales first. Other good sales may fit The Edits, our picks from regular estate sales.</p>
+        <p><b>3. We choose what runs.</b> Sending a sale doesn't guarantee a spot.</p>
+        <p>We only call a sale a Black estate sale if you tell us the family is fine with that.</p>
+        <p>Clearing your own family's home? <a href="/family-help">Get help with a family estate</a>.</p>
+      </div>
+      <form id="saleForm" data-consent-version="2026-12-31" novalidate>
+        <label>Company name<input type="text" name="company_name" autocomplete="organization" required maxlength="120"></label>
+        <label>Your name<input type="text" name="contact_name" autocomplete="name" required maxlength="120"></label>
+        <label>Email<input type="email" name="email" autocomplete="email" required maxlength="254"></label>
+        <label>City<input type="text" name="city" list="saleCities" autocomplete="off" placeholder="e.g. Atlanta, GA" required maxlength="80"></label>
+        <datalist id="saleCities"><option value="Atlanta, GA"><option value="Chicago, IL"><option value="New York, NY"><option value="Newark, NJ"><option value="Detroit, MI"><option value="Washington, DC"><option value="Los Angeles, CA"><option value="Oakland, CA"><option value="Dallas, TX"><option value="Houston, TX"><option value="Nashville, TN"><option value="New Orleans, LA"></datalist>
+        <label>Neighborhood<input type="text" name="neighborhood" placeholder="e.g. Cascade Heights" required maxlength="80"></label>
+        <label>First day<input type="date" name="starts_on" required></label>
+        <label>Last day<input type="date" name="ends_on" required></label>
+        <label>Hours<input type="text" name="hours" placeholder="e.g. Fri and Sat 9 to 3, Sun 10 to 2" required maxlength="200"></label>
+        <label>Street address<input type="text" name="address" autocomplete="off" required maxlength="200"></label>
+        <fieldset><legend>Can we share the address?</legend><label class="check"><input type="radio" name="address_rule" value="publish">Put the address in the list</label><label class="check"><input type="radio" name="address_rule" value="area_only">Give the neighborhood only, and link to us for the address</label></fieldset>
+        <fieldset><legend>What's in the home? Tick all that apply.</legend><label class="check"><input type="checkbox" name="kind" value="Books">Books</label><label class="check"><input type="checkbox" name="kind" value="Records and music">Records and music</label><label class="check"><input type="checkbox" name="kind" value="Black art and prints">Black art and prints</label><label class="check"><input type="checkbox" name="kind" value="Family papers and photos">Family papers and photos</label><label class="check"><input type="checkbox" name="kind" value="Church and community history">Church and community history</label><label class="check"><input type="checkbox" name="kind" value="Yearbooks and magazines">Yearbooks and magazines</label><label class="check"><input type="checkbox" name="kind" value="Furniture and housewares">Furniture and housewares</label><label class="check"><input type="checkbox" name="kind" value="Clothing and jewelry">Clothing and jewelry</label></fieldset>
+        <label>Tell us about the best pieces (optional)<textarea name="details" maxlength="2000"></textarea></label>
+        <label>Link to the sale or your social post<input type="url" name="link" placeholder="https://" required maxlength="500"></label>
+        <label>Link to more photos (optional)<input type="url" name="photos_link" placeholder="https://" maxlength="500"></label>
+        <fieldset><legend>Is this a Black family's estate?</legend><label class="check"><input type="radio" name="family" value="yes_can_say">Yes, and the family is fine with the list saying so</label><label class="check"><input type="radio" name="family" value="yes_private">Yes, but please don't say so</label><label class="check"><input type="radio" name="family" value="no">No</label><label class="check"><input type="radio" name="family" value="not_sure">I'm not sure</label></fieldset>
+        <label class="hp" aria-hidden="true">Leave this empty<input type="text" name="company" tabindex="-1" autocomplete="off"></label>
+        <label class="check"><input type="checkbox" name="consent" required><span>I'm allowed to share this sale and its photos, and Black Estate Sales can use them in the weekly list. I know that sending it doesn't guarantee a spot.</span></label>
+        <button class="btn blue" type="submit">Submit this sale</button>
+        <div class="msg" id="saleMsg" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>Running an estate sale? <a href="/submit-a-sale">Submit it for the weekly list</a><br><br>Black Estate Sales is a Safekeeping project · <a href="https://safekeepingirl.com">safekeepingirl.com</a></footer>
+<script src="/site.js" defer></script>
+</body>
+</html>
