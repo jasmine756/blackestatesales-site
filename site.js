@@ -8,6 +8,12 @@
     headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}`, "Content-Type": "application/json", Prefer: "return=minimal" },
     body: JSON.stringify(row),
   });
+  // Netlify Forms emails Jasmine about each one. The Supabase row is the record, so a failed alert is ignored.
+  const alertByEmail = (name, fields) => fetch("/", {
+    method: "POST",
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body: new URLSearchParams({ "form-name": name, ...fields }).toString(),
+  }).catch(() => {});
   const clean = (v) => v.trim().replace(/\s+/g, " ");
   const say = (msg, text, color) => { msg.style.color = color || ""; msg.textContent = text; };
   const ERR = "#B3261E", OK = "#1F3FBF";
@@ -71,6 +77,7 @@
           consent_version: helpForm.dataset.consentVersion,
         });
         if (!res.ok) throw new Error(res.status);
+        await alertByEmail("family-request-alert", { subject: "New family estate help request", city, timeline: helpForm.timeline.value, note: "Full details are in Supabase, in estate_help_requests." });
         helpForm.reset();
         say(msg, "Thank you. We have your request and will reply by email.", OK);
       } catch {
@@ -87,11 +94,17 @@
     const btn = saleForm.querySelector("button");
     const isLink = (v) => /^https?:\/\/[^\s.]+\.\S+$/i.test(v);
     const stop = (text, field) => { say(msg, text, ERR); field.focus(); };
+    const isFamily = () => f.submitter.value === "family";
+    saleForm.addEventListener("change", () => {
+      document.getElementById("companyRow").hidden = isFamily();
+      document.getElementById("linkLabel").textContent = "Link to the sale or your social post" + (isFamily() ? " (optional)" : "");
+    });
     saleForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       if (f.company.value) return;
-      for (const [name, text] of [["company_name", "Please add your company name."], ["contact_name", "Please add your name."]])
-        if (!clean(f[name].value)) return stop(text, f[name]);
+      if (!f.submitter.value) return stop("Please tell us who's sending this sale.", f.submitter[0]);
+      if (!isFamily() && !clean(f.company_name.value)) return stop("Please add your company name.", f.company_name);
+      if (!clean(f.contact_name.value)) return stop("Please add your name.", f.contact_name);
       if (!EMAIL.test(f.email.value.trim())) return stop("Please enter a valid email.", f.email);
       for (const [name, text] of [["city", "Please add the city."], ["neighborhood", "Please add the neighborhood."], ["starts_on", "Please add the first day."], ["ends_on", "Please add the last day."]])
         if (!clean(f[name].value)) return stop(text, f[name]);
@@ -99,24 +112,31 @@
       if (!clean(f.hours.value)) return stop("Please add the hours.", f.hours);
       if (!clean(f.address.value)) return stop("Please add the street address.", f.address);
       if (!f.address_rule.value) return stop("Please tell us if we can share the address.", f.address_rule[0]);
-      if (!isLink(f.link.value.trim())) return stop("Please add a full link, starting with https://", f.link);
+      if ((!isFamily() || f.link.value.trim()) && !isLink(f.link.value.trim())) return stop("Please add a full link, starting with https://", f.link);
       if (f.photos_link.value.trim() && !isLink(f.photos_link.value.trim())) return stop("Please add a full photo link, starting with https://", f.photos_link);
       if (!f.family.value) return stop("Please answer the question about the family.", f.family[0]);
       if (!f.consent.checked) return stop("Please tick the box so we can use your sale.", f.consent);
       const kinds = [...saleForm.querySelectorAll("[name=kind]:checked")].map((k) => k.value).join(", ");
       btn.disabled = true; say(msg, "Sending…");
       try {
-        const res = await insert("sale_submissions", {
-          company_name: clean(f.company_name.value), contact_name: clean(f.contact_name.value), contact_email: f.email.value.trim(),
+        const row = {
+          submitter: f.submitter.value, company_name: isFamily() ? null : clean(f.company_name.value), contact_name: clean(f.contact_name.value), contact_email: f.email.value.trim(),
           city: clean(f.city.value), neighborhood: clean(f.neighborhood.value),
           starts_on: f.starts_on.value, ends_on: f.ends_on.value, hours: clean(f.hours.value),
           address: clean(f.address.value), address_rule: f.address_rule.value,
           contents: [kinds, f.details.value.trim()].filter(Boolean).join("\n") || null,
-          link: f.link.value.trim(), photos_link: f.photos_link.value.trim() || null,
+          link: f.link.value.trim() || null, photos_link: f.photos_link.value.trim() || null,
           family: f.family.value, consent: true, consent_version: saleForm.dataset.consentVersion,
-        });
+        };
+        const res = await insert("sale_submissions", row);
         if (!res.ok) throw new Error(res.status);
+        await alertByEmail("sale-submission", {
+          subject: `New estate sale: ${row.city}, ${row.starts_on}`, submitter: row.submitter, company_name: row.company_name || "", contact_name: row.contact_name, email: row.contact_email,
+          city: row.city, neighborhood: row.neighborhood, starts_on: row.starts_on, ends_on: row.ends_on, hours: row.hours, address: row.address, address_rule: row.address_rule,
+          kind: kinds, details: f.details.value.trim(), link: row.link || "", photos_link: row.photos_link || "", family: row.family,
+        });
         saleForm.reset();
+        saleForm.dispatchEvent(new Event("change"));
         say(msg, "Thank you. We have your sale and will look at it for the next list.", OK);
       } catch {
         say(msg, "Something went wrong and your sale wasn't sent. Please try again.", ERR);

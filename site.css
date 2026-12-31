@@ -117,3 +117,4 @@ footer a { color: #5A5044; }
 .alerts label.check { flex-direction: row; align-items: flex-start; gap: 12px; font-family: var(--serif); font-size: 16px; font-weight: 400; line-height: 1.5; padding: 6px 0; cursor: pointer; }
 .alerts label.check input { flex: none; width: 22px; height: 22px; margin: 1px 0 0; accent-color: var(--blue); }
 .intake { padding-top: 48px; }
+[hidden] { display: none !important; }

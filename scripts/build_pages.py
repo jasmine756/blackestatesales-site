@@ -256,6 +256,10 @@ def help_page():
         <button class="btn blue" type="submit">Send my request</button>
         <div class="msg" id="helpMsg" role="status" aria-live="polite"></div>
       </form>
+      <form name="family-request-alert" method="post" data-netlify="true" hidden>
+        <input type="hidden" name="subject" value="New family estate help request">
+        <input type="hidden" name="city"><input type="hidden" name="timeline"><input type="hidden" name="note">
+      </form>
     </div>
   </section>"""
     return page("family-help", "Help With a Family Estate | Black Estate Sales",
@@ -272,12 +276,12 @@ def submit_page():
         ("no", "No"), ("not_sure", "I'm not sure")])
     address = "".join(f'<label class="check"><input type="radio" name="address_rule" value="{v}">{t}</label>' for v, t in [
         ("publish", "Put the address in the list"),
-        ("area_only", "Give the neighborhood only, and link to us for the address")])
+        ("area_only", "Give the neighborhood only")])
     cities = "".join(f'<option value="{escape(c["value"])}">' for c in CITIES)
     main = f"""  <section class="wrap hero" style="padding-bottom:0">
     <div class="text">
       <h1 class="display">Submit an estate sale</h1>
-      <p>Have a sale coming up? Send it to us for the weekly list, even if you only posted it on social media.</p>
+      <p>Families and estate sale companies can send us a sale for the weekly list, even one you only posted on social media.</p>
     </div>
   </section>
 
@@ -285,14 +289,16 @@ def submit_page():
     <div class="box">
       <div class="text">
         <h2 class="display">How it works</h2>
-        <p><b>1. Send your sale by Tuesday night.</b> The list comes out every Thursday on Substack, before the weekend.</p>
+        <p><b>1. Send your sale by Tuesday night.</b> We start looking on Wednesday, and the list comes out every Thursday on Substack, before the weekend.</p>
         <p><b>2. We read every one.</b> We look for Black estate sales first. Other good sales may fit The Edits, our picks from regular estate sales.</p>
-        <p><b>3. We choose what runs.</b> Sending a sale doesn't guarantee a spot.</p>
+        <p><b>3. We choose what runs.</b> Submitting a sale doesn't mean it will be part of the list.</p>
         <p>We only call a sale a Black estate sale if you tell us the family is fine with that.</p>
-        <p>Clearing your own family's home? <a href="/family-help">Get help with a family estate</a>.</p>
+        <p>Still looking for someone to run your family's sale? <a href="/family-help">Get help with a family estate</a>.</p>
       </div>
-      <form id="saleForm" data-consent-version="2026-12-31" novalidate>
-        <label>Company name<input type="text" name="company_name" autocomplete="organization" required maxlength="120"></label>
+      <form id="saleForm" name="sale-submission" method="post" data-netlify="true" netlify-honeypot="company" data-consent-version="2026-12-31" novalidate>
+        <input type="hidden" name="subject" value="New estate sale submitted for the weekly list">
+        <fieldset><legend>Who's sending this sale?</legend><label class="check"><input type="radio" name="submitter" value="company">An estate sale company</label><label class="check"><input type="radio" name="submitter" value="family">The family</label></fieldset>
+        <label id="companyRow">Company name<input type="text" name="company_name" autocomplete="organization" maxlength="120"></label>
         <label>Your name<input type="text" name="contact_name" autocomplete="name" required maxlength="120"></label>
         <label>Email<input type="email" name="email" autocomplete="email" required maxlength="254"></label>
         <label>City<input type="text" name="city" list="saleCities" autocomplete="off" placeholder="e.g. Atlanta, GA" required maxlength="80"></label>
@@ -305,18 +311,18 @@ def submit_page():
         <fieldset><legend>Can we share the address?</legend>{address}</fieldset>
         <fieldset><legend>What's in the home? Tick all that apply.</legend>{kinds}</fieldset>
         <label>Tell us about the best pieces (optional)<textarea name="details" maxlength="2000"></textarea></label>
-        <label>Link to the sale or your social post<input type="url" name="link" placeholder="https://" required maxlength="500"></label>
+        <label><span id="linkLabel">Link to the sale or your social post</span><input type="url" name="link" placeholder="https://" maxlength="500"></label>
         <label>Link to more photos (optional)<input type="url" name="photos_link" placeholder="https://" maxlength="500"></label>
         <fieldset><legend>Is this a Black family's estate?</legend>{family}</fieldset>
         <label class="hp" aria-hidden="true">Leave this empty<input type="text" name="company" tabindex="-1" autocomplete="off"></label>
-        <label class="check"><input type="checkbox" name="consent" required><span>I'm allowed to share this sale and its photos, and Black Estate Sales can use them in the weekly list. I know that sending it doesn't guarantee a spot.</span></label>
+        <label class="check"><input type="checkbox" name="consent" required><span>I'm allowed to share this sale and its photos, and Black Estate Sales can use them in the weekly list. I know that submitting it doesn't mean it will be part of the list.</span></label>
         <button class="btn blue" type="submit">Submit this sale</button>
         <div class="msg" id="saleMsg" role="status" aria-live="polite"></div>
       </form>
     </div>
   </section>"""
     return page("submit-a-sale", "Submit an Estate Sale | Black Estate Sales",
-                "Estate sale companies can send an upcoming sale to be considered for the Black Estate Sales weekly list.",
+                "Families and estate sale companies can send an upcoming sale to be considered for the Black Estate Sales weekly list.",
                 "living-room-oakland.jpg", main)
 
 
