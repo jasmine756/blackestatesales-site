@@ -207,7 +207,7 @@ def city_page(c):
 {others}
     </ul>
   </section>"""
-    return page(c["slug"], f'Black Estate Sales in {c["name"]}: How to Find Them',
+    return page(c["slug"], f'Black Estate Sales in {c["value"]} | Weekly List & Alerts',
                 f'How to find Black estate sales in {c["name"]}: where to look, what turns up, the weekly list, and help for families clearing a home.',
                 first[0] if first else "black-panther-1977-detroit.jpg", main)
 
